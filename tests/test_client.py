@@ -87,9 +87,7 @@ def _serve(
         thread.join()
 
 
-def _use_test_server(
-    monkeypatch: pytest.MonkeyPatch, module: Any, base_url: str
-) -> None:
+def _use_test_server(monkeypatch: pytest.MonkeyPatch, module: Any, base_url: str) -> None:
     """Point one action at the real loopback HTTP server used by a test."""
     monkeypatch.setattr(module, "BASE_URL", base_url)
 
@@ -224,9 +222,7 @@ def test_list_tickets_stops_at_the_page_limit(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(list_tickets_module, "MAX_PAGE_COUNT", 2)
-    page = json.dumps(
-        {"data": [_list_case_payload("case-1", None)], "header": {"totalResult": 3}}
-    )
+    page = json.dumps({"data": [_list_case_payload("case-1", None)], "header": {"totalResult": 3}})
     routes = {"/data/cases": (200, page), "/data/cases?offset=1": (200, page)}
     with _serve(routes) as (base_url, observed):
         _use_test_server(monkeypatch, list_tickets_module, base_url)
@@ -495,9 +491,10 @@ def test_create_ticket_requires_confirmed_case_id(
 
 def test_create_ticket_sanitizes_http_errors(monkeypatch: pytest.MonkeyPatch) -> None:
     private_detail = "private create response"
-    with _serve(
-        {"/create/newCase": (503, json.dumps({"message": private_detail}))}
-    ) as (base_url, _observed):
+    with _serve({"/create/newCase": (503, json.dumps({"message": private_detail}))}) as (
+        base_url,
+        _observed,
+    ):
         _use_test_server(monkeypatch, create_ticket_module, base_url)
         with pytest.raises(ActionFailure, match="HTTP 503") as error:
             create_ticket(
@@ -538,9 +535,7 @@ def test_get_config_returns_separate_sdk_output_rows(
     ]
     assert app_module.app.soar_client.get_summary().num_brands == 2
     assert app_module.app.soar_client.get_summary().num_case_types == 2
-    assert app_module.app.soar_client.get_message() == (
-        "Num case types: 2, Num brands: 2"
-    )
+    assert app_module.app.soar_client.get_message() == ("Num case types: 2, Num brands: 2")
     assert [request[1] for request in observed] == [
         "/create/brands",
         "/create/caseTypes",

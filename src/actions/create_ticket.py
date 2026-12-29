@@ -31,9 +31,7 @@ from .utils import (
 
 class CreateTicketParams(Params):
     title: str = Param(description="Title", column_name="Title")
-    url: str | None = Param(
-        description="URL", primary=True, cef_types=["url"], column_name="URL"
-    )
+    url: str | None = Param(description="URL", primary=True, cef_types=["url"], column_name="URL")
     description: str | None = Param(
         description="Description of the case", column_name="Description"
     )
@@ -54,16 +52,12 @@ class CreatedcaseOutput(ActionOutput):
         column_name="Case ID",
         example_values=["c88dc75c-1756-11e8-8a25-0a799650b9c8"],
     )
-    caseNumber: int | None = OutputField(
-        column_name="Case Number", example_values=[714441]
-    )
+    caseNumber: int | None = OutputField(column_name="Case Number", example_values=[714441])
     status: str | None = OutputField(example_values=["New"])
 
 
 class UpdatedcaseOutput(ActionOutput):
-    caseId: str | None = OutputField(
-        example_values=["c88dc75c-1756-11e8-8a25-0a799650b9c8"]
-    )
+    caseId: str | None = OutputField(example_values=["c88dc75c-1756-11e8-8a25-0a799650b9c8"])
     caseNumber: int | None = OutputField(example_values=[714441])
     status: str | None = OutputField(example_values=["New"])
 
@@ -82,9 +76,7 @@ class CreateTicketSummary(ActionOutput):
     status: str | None = OutputField(example_values=["New"])
 
 
-def create_ticket(
-    params: CreateTicketParams, soar: SOARClient, asset: Asset
-) -> CreateTicketOutput:
+def create_ticket(params: CreateTicketParams, soar: SOARClient, asset: Asset) -> CreateTicketOutput:
     """Create one PhishLabs case and report its confirmation."""
     try:
         normalized_url = validate_case_url(params.case_type, params.url)
@@ -121,15 +113,11 @@ def create_ticket(
     except PhishLabsAPIError as error:
         raise ActionFailure(str(error)) from error
 
-    created_case = (
-        response_data.get("createdCase") if isinstance(response_data, dict) else None
-    )
+    created_case = response_data.get("createdCase") if isinstance(response_data, dict) else None
     if not isinstance(created_case, dict) or not created_case.get("caseId"):
         raise ActionFailure("PhishLabs did not confirm ticket creation")
 
-    updated_case = (
-        response_data.get("updatedCase") if isinstance(response_data, dict) else None
-    )
+    updated_case = response_data.get("updatedCase") if isinstance(response_data, dict) else None
     output = CreateTicketOutput(createdCase=created_case, updatedCase=updated_case)
     status = created_case.get("status")
     case_id = created_case.get("caseId")
@@ -140,7 +128,5 @@ def create_ticket(
         case_number=case_number,
     )
     soar.set_summary(summary)
-    soar.set_message(
-        f"Status: {status}, Case id: {case_id}, Case number: {summary.case_number}"
-    )
+    soar.set_message(f"Status: {status}, Case id: {case_id}, Case number: {summary.case_number}")
     return output

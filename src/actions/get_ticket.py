@@ -31,15 +31,11 @@ from .utils import (
 
 
 class GetTicketParams(Params):
-    case_id: str = Param(
-        description="Case Id", primary=True, cef_types=["phishlabs case id"]
-    )
+    case_id: str = Param(description="Case Id", primary=True, cef_types=["phishlabs case id"])
 
 
 class CreatedbyOutput(ActionOutput):
-    id: str | None = OutputField(
-        example_values=["b2aff1a8-0d16-11e8-9e8e-0ee0a3f3cb1c"]
-    )
+    id: str | None = OutputField(example_values=["b2aff1a8-0d16-11e8-9e8e-0ee0a3f3cb1c"])
     name: str | None = OutputField(example_values=["user"])
     displayName: str | None = OutputField(example_values=["Test User"])
     organization: str | None = OutputField(example_values=["Splunk"])
@@ -111,9 +107,7 @@ class GetTicketSummary(ActionOutput):
     total_result: float | None = OutputField(example_values=[1])
 
 
-def get_ticket(
-    params: GetTicketParams, soar: SOARClient, asset: Asset
-) -> GetTicketOutput:
+def get_ticket(params: GetTicketParams, soar: SOARClient, asset: Asset) -> GetTicketOutput:
     """Return one case and its legacy summary fields."""
     case_id = params.case_id
     endpoint = quote(str(case_id), safe="")

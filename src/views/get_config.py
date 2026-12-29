@@ -17,9 +17,7 @@ from ..actions.get_config import GetConfigOutput
 def display_config(outputs: list[GetConfigOutput]) -> dict:
     """Combine separately stored config rows for the custom configuration view."""
     brands = [brand for output in outputs for brand in output.brands or []]
-    case_types = [
-        case_type for output in outputs for case_type in output.case_types or []
-    ]
+    case_types = [case_type for output in outputs for case_type in output.case_types or []]
     return {
         "results": [GetConfigOutput(brands=brands, case_types=case_types)],
     }

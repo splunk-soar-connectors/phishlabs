@@ -165,8 +165,7 @@ def test_registered_action_metadata_matches_legacy_contract() -> None:
         assert metadata["type"] == expected["action_type"]
         assert metadata["read_only"] is expected["read_only"]
         assert {
-            name: parameter["required"]
-            for name, parameter in metadata["parameters"].items()
+            name: parameter["required"] for name, parameter in metadata["parameters"].items()
         } == expected["parameters"]
         assert expected["output_paths"].issubset(
             {output["data_path"] for output in metadata["output"]}

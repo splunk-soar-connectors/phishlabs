@@ -34,9 +34,7 @@ OPEN_DATE_SENTINEL = "0001-01-01T00:00:00Z"
 
 
 class CreatedbyOutput(ActionOutput):
-    id: str | None = OutputField(
-        example_values=["b2aff1a8-0d16-11e8-9e8e-0ee0a3f3cb1c"]
-    )
+    id: str | None = OutputField(example_values=["b2aff1a8-0d16-11e8-9e8e-0ee0a3f3cb1c"])
     name: str | None = OutputField(example_values=["user"])
     displayName: str | None = OutputField(example_values=["Test User"])
     organization: str | None = OutputField(example_values=["Splunk"])
@@ -61,13 +59,9 @@ class AttachmentsOutput(ActionOutput):
             "https://caseapi.phishlabs.com/v1/data/attachment/1b27a1db-2a97-11ec-984b-0ad24386a0d6"
         ]
     )
-    fileName: str = OutputField(
-        example_values=["requested-screenshot-2021-10-11T13:28:22Z.jpg"]
-    )
+    fileName: str = OutputField(example_values=["requested-screenshot-2021-10-11T13:28:22Z.jpg"])
     dateAdded: str = OutputField(example_values=["2021-10-11T13:28:22Z"])
-    description: str = OutputField(
-        example_values=["Automatic Screenshot for submitted URL"]
-    )
+    description: str = OutputField(example_values=["Automatic Screenshot for submitted URL"])
 
 
 class CaselinksOutput(ActionOutput):
@@ -127,9 +121,7 @@ class ListTicketsSummary(ActionOutput):
     total_cases: float = OutputField(example_values=[42])
 
 
-def list_tickets(
-    params: Params, soar: SOARClient, asset: Asset
-) -> list[ListTicketsOutput]:
+def list_tickets(params: Params, soar: SOARClient, asset: Asset) -> list[ListTicketsOutput]:
     """List PhishLabs cases across all pages."""
     del params
     cases: list[dict[str, Any]] = []
@@ -159,12 +151,8 @@ def list_tickets(
             except PhishLabsAPIError as error:
                 raise ActionFailure(str(error)) from error
 
-            page = (
-                response_data.get("data") if isinstance(response_data, dict) else None
-            )
-            if not isinstance(page, list) or not all(
-                isinstance(item, dict) for item in page
-            ):
+            page = response_data.get("data") if isinstance(response_data, dict) else None
+            if not isinstance(page, list) or not all(isinstance(item, dict) for item in page):
                 raise ActionFailure("PhishLabs returned invalid case data")
 
             for item in page:
@@ -175,9 +163,7 @@ def list_tickets(
 
             offset += len(page)
             header = response_data.get("header")
-            total_cases = (
-                header.get("totalResult") if isinstance(header, dict) else None
-            )
+            total_cases = header.get("totalResult") if isinstance(header, dict) else None
             if not isinstance(total_cases, int) or total_cases < 0:
                 raise ActionFailure("PhishLabs returned an invalid total case count")
             if offset >= total_cases:

@@ -36,9 +36,7 @@ class BrandsOutput(ActionOutput):
 
 
 class CaseTypesOutput(ActionOutput):
-    name: str = OutputField(
-        cef_types=["phishlabs case type"], example_values=["Phishing"]
-    )
+    name: str = OutputField(cef_types=["phishlabs case type"], example_values=["Phishing"])
 
 
 class GetConfigOutput(ActionOutput):
@@ -109,9 +107,7 @@ def get_config(params: Params, soar: SOARClient, asset: Asset) -> list[GetConfig
         result.add_data({"brands": brand_values})
         return cast(list[GetConfigOutput], result)
 
-    case_type_list = (
-        case_type_data.get("caseType") if isinstance(case_type_data, dict) else None
-    )
+    case_type_list = case_type_data.get("caseType") if isinstance(case_type_data, dict) else None
     if not isinstance(case_type_list, list):
         result = ActionResult(False, "PhishLabs returned invalid case type data")
         result.add_data({"brands": brand_values})
@@ -119,13 +115,9 @@ def get_config(params: Params, soar: SOARClient, asset: Asset) -> list[GetConfig
 
     case_type_values = [{"name": str(case_type)} for case_type in case_type_list]
 
-    summary = GetConfigSummary(
-        num_brands=len(brand_values), num_case_types=len(case_type_values)
-    )
+    summary = GetConfigSummary(num_brands=len(brand_values), num_case_types=len(case_type_values))
     soar.set_summary(summary)
-    soar.set_message(
-        f"Num case types: {summary.num_case_types}, Num brands: {summary.num_brands}"
-    )
+    soar.set_message(f"Num case types: {summary.num_case_types}, Num brands: {summary.num_brands}")
     return [
         GetConfigOutput(brands=brand_values),
         GetConfigOutput(case_types=case_type_values),
