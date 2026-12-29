@@ -40,8 +40,8 @@ from src.actions.get_ticket import GetTicketParams, get_ticket
 from src.actions.list_tickets import list_tickets
 from src.actions.make_request import make_request
 from src.actions.test_connectivity import run_test_connectivity
-from src.auth import basic_auth
 from src.asset import Asset
+from src.auth import basic_auth
 
 
 @contextmanager

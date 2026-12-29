@@ -14,6 +14,7 @@
 from soar_sdk.app import App
 from soar_sdk.params import Params
 
+from ..views.get_config import display_config
 from .create_ticket import (
     CreateTicketOutput,
     CreateTicketParams,
@@ -24,7 +25,6 @@ from .get_config import GetConfigOutput, GetConfigSummary, get_config
 from .get_ticket import GetTicketOutput, GetTicketParams, GetTicketSummary, get_ticket
 from .list_tickets import ListTicketsOutput, ListTicketsSummary, list_tickets
 from .make_request import make_request
-from ..views.get_config import display_config
 
 
 def register_actions(app: App) -> App:

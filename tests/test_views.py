@@ -16,8 +16,8 @@ from inspect import unwrap
 from soar_sdk.action_results import ActionResult
 
 from src.actions.get_config import GetConfigOutput
-from src.views.get_config import display_config as build_config_view
 from src.app import app
+from src.views.get_config import display_config as build_config_view
 
 
 def test_get_config_view_combines_separate_output_rows() -> None:
